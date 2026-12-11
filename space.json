@@ -1,0 +1,8 @@
+{
+  "description": "A personal software engineer blog for 張博喻, in the style of Weilin's Blog, with article cards, categories, tags and a profile sidebar.",
+  "entry": "client/dist/index.html",
+  "name": "張博喻的 Blog",
+  "platformVersion": 33,
+  "runtime": "typescript",
+  "slug": "zhang-bo-yu-de-blog"
+}

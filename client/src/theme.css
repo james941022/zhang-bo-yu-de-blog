@@ -1,0 +1,165 @@
+@import url('https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=Noto+Sans+TC:wght@400;500;700&display=swap');
+@import "tailwindcss";
+@import "tailwindcss-safe-area";
+
+@theme {
+  --text-xs: 12px;
+  --text-xs--line-height: 16px;
+  --text-sm: 14px;
+  --text-sm--line-height: 20px;
+  --text-base: 16px;
+  --text-base--line-height: 24px;
+  --text-lg: 18px;
+  --text-lg--line-height: 28px;
+  --text-xl: 20px;
+  --text-xl--line-height: 28px;
+  --text-2xl: 24px;
+  --text-2xl--line-height: 32px;
+  --text-3xl: 30px;
+  --text-3xl--line-height: 36px;
+  --text-4xl: 36px;
+  --text-4xl--line-height: 40px;
+}
+
+:root {
+  color-scheme: light;
+  --bg: #eaf6fd;
+  --bg-soft: #f7fbff;
+  --surface: #ffffff;
+  --surface-soft: #f2f9fe;
+  --text: #2b3a4a;
+  --dim: #7a8ea3;
+  --border: #dceef8;
+  --accent: #49b1f5;
+  --accent-deep: #3ba8c7;
+  --mint: #00c4b6;
+  --amber: #ffb84d;
+  --danger: #e2604d;
+  --code-bg: #1e2a38;
+  --radius: 18px;
+  --space-surface: var(--surface);
+  --space-surface-alt: var(--surface-soft);
+  --space-muted: var(--dim);
+  --space-border: var(--border);
+  --space-accent: var(--accent);
+  --blog-font-scale: 1;
+}
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #101c28;
+  --bg-soft: #16222e;
+  --surface: #1b2a3a;
+  --surface-soft: #22344a;
+  --text: #e8f2fa;
+  --dim: #93a9bd;
+  --border: #2c4258;
+  --code-bg: #0d1620;
+}
+
+body {
+  font-family: "Noto Sans TC", system-ui, sans-serif;
+  font-size: calc(16px * var(--blog-font-scale));
+}
+
+.font-display {
+  font-family: "M PLUS Rounded 1c", "Noto Sans TC", system-ui, sans-serif;
+}
+
+code, pre, .font-code {
+  font-family: ui-monospace, "JetBrains Mono", "SF Mono", Menlo, Consolas, monospace;
+}
+
+/* Custom cursor: a small teal ring that follows the pointer (fine pointers only). */
+@media (pointer: fine) {
+  .fx-cursor-on, .fx-cursor-on a, .fx-cursor-on button, .fx-cursor-on input,
+  .fx-cursor-on textarea, .fx-cursor-on select, .fx-cursor-on label {
+    cursor: none;
+  }
+}
+#fx-cursor {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 22px;
+  height: 22px;
+  margin: -11px 0 0 -11px;
+  border: 2px solid var(--mint);
+  border-radius: 9999px;
+  pointer-events: none;
+  z-index: 90;
+  transition: transform 0.12s ease, background-color 0.12s ease, opacity 0.2s ease;
+  opacity: 0;
+}
+#fx-cursor::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 4px;
+  height: 4px;
+  margin: -2px 0 0 -2px;
+  border-radius: 9999px;
+  background: var(--accent);
+}
+#fx-cursor.fx-down { transform: scale(0.72); background: rgba(0, 196, 182, 0.18); }
+#fx-cursor.fx-hover { transform: scale(1.45); }
+
+@keyframes fx-progress {
+  0% { transform: translateX(-100%); }
+  55% { transform: translateX(18%); }
+  100% { transform: translateX(105%); }
+}
+.fx-progress-bar {
+  animation: fx-progress 0.85s ease forwards;
+}
+
+@keyframes fx-blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+.fx-caret { animation: fx-blink 0.9s step-end infinite; }
+
+@keyframes fx-rise {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.fx-rise { animation: fx-rise 0.45s ease both; }
+@media (prefers-reduced-motion: reduce) {
+  .fx-rise, .fx-progress-bar { animation: none; }
+  .fx-caret { animation: none; }
+}
+
+.markdown-body { line-height: 1.85; overflow-wrap: anywhere; }
+.markdown-body p { margin: 0.65em 0; }
+.markdown-body ul { list-style: disc; padding-left: 1.4em; margin: 0.65em 0; }
+.markdown-body ol { list-style: decimal; padding-left: 1.4em; margin: 0.65em 0; }
+.markdown-body li { margin: 0.3em 0; }
+.markdown-body a { color: var(--accent-deep); text-decoration: underline; text-underline-offset: 3px; }
+.markdown-body blockquote {
+  border-left: 4px solid var(--mint);
+  background: var(--surface-soft);
+  border-radius: 0 12px 12px 0;
+  padding: 0.6em 1em;
+  margin: 1em 0;
+  color: var(--dim);
+}
+.markdown-body table { border-collapse: collapse; width: 100%; margin: 1em 0; font-size: 0.92em; display: block; overflow-x: auto; }
+.markdown-body th, .markdown-body td { border: 1px solid var(--border); padding: 6px 10px; text-align: left; white-space: nowrap; }
+.markdown-body th { background: var(--surface-soft); }
+.markdown-body img { border-radius: 14px; max-width: 100%; }
+.markdown-body :not(pre) > code {
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 0.1em 0.4em;
+  font-size: 0.88em;
+  color: var(--accent-deep);
+}
+
+/* Phone tap targets: at least 32px tall. */
+@layer base {
+  button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) {
+    min-height: 2rem;
+  }
+}
