@@ -303,7 +303,7 @@ function Sidebar({
       <Card className="p-5">
         <h3 className="font-display flex items-center gap-2 text-base font-bold">📣 公告</h3>
         <p className="mt-2 text-sm leading-6" style={{ color: "var(--dim)" }}>
-          歡迎來到我的技術部落格！這裡記錄演算法、CPE 解題和網頁開發的學習筆記，文章都可以用右上角的搜尋即時查找，喜歡的話歡迎在文章下方留言。
+          歡迎來到我的 Blog，這裡記錄著我開發的專案，目前只有一個，之後會再陸續增加！
         </p>
       </Card>
 

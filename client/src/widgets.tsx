@@ -263,15 +263,46 @@ export function MusicPlayer() {
   const [progress, setProgress] = useState(0);
   const [duration, setDuration] = useState(0);
   const [error, setError] = useState("");
+  const userPausedRef = useRef(false);
   const track = TRACKS[0]!;
+
+  // Autoplay + loop: try to start on page load, and start on the first
+  // tap / click / keypress if the browser blocks autoplay with sound.
+  // Browsers block audible autoplay until the user interacts with the page,
+  // so the first-interaction fallback is required — it is not a bug.
+  useEffect(() => {
+    const audio = audioRef.current;
+    if (!audio) return;
+    audio.loop = true;
+    const tryPlay = () => {
+      if (userPausedRef.current) return;
+      audio.play().then(() => setPlaying(true)).catch(() => {
+        // Autoplay blocked: wait for first user interaction.
+      });
+    };
+    tryPlay();
+    const onFirstInteract = () => {
+      if (!userPausedRef.current && audio.paused) {
+        audio.play().then(() => setPlaying(true)).catch(() => {});
+      }
+    };
+    window.addEventListener("pointerdown", onFirstInteract);
+    window.addEventListener("keydown", onFirstInteract);
+    return () => {
+      window.removeEventListener("pointerdown", onFirstInteract);
+      window.removeEventListener("keydown", onFirstInteract);
+    };
+  }, []);
 
   const toggle = () => {
     const audio = audioRef.current;
     if (!audio) return;
     if (playing) {
+      userPausedRef.current = true;
       audio.pause();
       setPlaying(false);
     } else {
+      userPausedRef.current = false;
       setError("");
       audio.play().then(() => setPlaying(true)).catch(() => setError("播放被瀏覽器阻擋，請再按一次播放"));
     }
@@ -285,10 +316,11 @@ export function MusicPlayer() {
       <audio
         ref={audioRef}
         src={track.src}
-        preload="metadata"
+        preload="auto"
+        autoPlay
+        loop
         onTimeUpdate={(e) => setProgress(e.currentTarget.currentTime)}
         onLoadedMetadata={(e) => setDuration(e.currentTarget.duration)}
-        onEnded={() => setPlaying(false)}
         onError={() => { setPlaying(false); setError("音樂載入失敗，請檢查網路後重試"); }}
       />
       {collapsed ? (
@@ -351,6 +383,7 @@ export function MusicPlayer() {
               {playing ? "⏸" : "▶"}
             </button>
           </div>
+          <p className="mt-1 text-center text-[11px]" style={{ color: "var(--dim)" }}>自動播放 · 循環播放</p>
           {error && <p role="status" className="mt-1.5 text-center text-[11px]" style={{ color: "var(--danger)" }}>{error}</p>}
         </div>
       )}
