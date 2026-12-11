@@ -270,7 +270,6 @@ function Sidebar({
         <div className="px-5 pb-5 pt-6 text-center" style={{ background: "linear-gradient(160deg, #7ecbf7 0%, #bfe6fb 55%, #ffffff 130%)" }}>
           <img src={avatarImg} alt="張博喻的插畫頭像" className="mx-auto h-24 w-24 rounded-full border-4 border-white object-cover shadow-lg" loading="lazy" />
           <h2 className="font-display mt-3 text-2xl font-bold" style={{ color: "#2b3a4a" }}>張博喻</h2>
-          <p className="mt-0.5 text-sm" style={{ color: "#4a6a85" }}>👨‍💻 Software Engineer 👨‍💻</p>
           <div className="mt-4 grid grid-cols-3">
             {[
               { label: "文章", value: stats.postCount },
@@ -298,9 +297,6 @@ function Sidebar({
           >
             Travel to GitHub 🚗
           </a>
-          <p className="mt-3 text-xs leading-5" style={{ color: "#4a6a85" }}>
-            靜宜大學在學，喜歡把課堂上和解題時學到的東西，一篇一篇寫成筆記。
-          </p>
         </div>
       </Card>
 
@@ -858,9 +854,7 @@ export function App() {
   const [fireworksOn, setFireworksOn] = useState(true);
   const [sidebarHidden, setSidebarHidden] = useState(false);
   const [beautifyOpen, setBeautifyOpen] = useState(false);
-  const [chatOpen, setChatOpen] = useState(false);
   const [lightbox, setLightbox] = useState<string | null>(null);
-  const [featuredIdx, setFeaturedIdx] = useState(0);
   const visitedRef = useRef(false);
 
   const dark = theme === "dark";
@@ -901,15 +895,6 @@ export function App() {
 
   const data = blog.data;
   const published = useMemo(() => (data?.posts ?? []).filter((p) => p.status === "published"), [data]);
-  const featured = useMemo(
-    () => [...published].sort((a, b) => (a.updatedDate < b.updatedDate ? 1 : -1)).slice(0, 3),
-    [published],
-  );
-  useEffect(() => {
-    if (view.kind !== "home" || featured.length <= 1) return;
-    const id = window.setInterval(() => setFeaturedIdx((i) => (i + 1) % featured.length), 5500);
-    return () => window.clearInterval(id);
-  }, [view.kind, featured.length]);
 
   const categories = useMemo(() => {
     const map = new Map<string, number>();
@@ -935,10 +920,9 @@ export function App() {
     setTag(null);
   };
 
-  const typedTitle = useTypewriter(["張博喻的 Blog", "演算法 × 程式解題 × 網頁開發", "把學到的東西，寫下來才算自己的"]);
+  const typedTitle = useTypewriter(["張博喻的 Blog", "開發專案 × 技術筆記"]);
   const currentPost = view.kind === "article" ? data?.posts.find((p) => p.id === view.id) : undefined;
   const editingPost = view.kind === "editor" && view.postId ? data?.posts.find((p) => p.id === view.postId) ?? null : null;
-  const chatPost = published[0];
 
   return (
     <div className="min-h-screen" style={{ background: "var(--bg)", color: "var(--text)" }}>
@@ -969,9 +953,6 @@ export function App() {
           <nav className="flex items-center gap-1" aria-label="主導覽">
             <button type="button" onClick={goHome} className="rounded-full px-3 py-2 text-sm font-medium hover:bg-[var(--surface-soft)]" aria-label="回到首頁">
               🏠 {t("首頁")}
-            </button>
-            <button type="button" onClick={() => navigate({ kind: "editor", postId: null })} className="rounded-full px-3 py-2 text-sm font-medium hover:bg-[var(--surface-soft)]" aria-label="寫新文章">
-              ✎ {t("寫文章")}
             </button>
             <a href={GITHUB_URL} target="_blank" rel="noreferrer" className="rounded-full px-3 py-2 text-sm font-medium hover:bg-[var(--surface-soft)]" aria-label="張博喻的 GitHub">
               GitHub
@@ -1085,7 +1066,7 @@ export function App() {
               <span className="fx-caret ml-1 inline-block h-9 w-[3px] translate-y-1 bg-white/90 sm:h-11" aria-hidden="true" />
             </h1>
             <p className="mx-auto mt-4 max-w-xl text-sm leading-6 text-white/90 sm:text-base">
-              Software Engineer 的技術部落格 — 演算法、CPE、LeetCode、Linux、Docker、Python 與動態網頁設計的學習筆記
+              開發專案與技術筆記
             </p>
             {data && (
               <p className="mt-4 text-sm text-white/85">
@@ -1139,45 +1120,6 @@ export function App() {
         {data && view.kind === "home" && (
           <div className={sidebarHidden ? "" : "grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_320px]"}>
             <div className="flex min-w-0 flex-col gap-5">
-              {/* Featured carousel */}
-              {!isFiltering && featured.length > 0 && (
-                <Card className="fx-rise overflow-hidden">
-                  {(() => {
-                    const post = featured[Math.min(featuredIdx, featured.length - 1)]!;
-                    const cover = COVERS[post.coverKey];
-                    return (
-                      <div className="flex flex-col sm:flex-row">
-                        {cover && (
-                          <button type="button" onClick={() => openPost(post.id)} className="sm:w-2/5" aria-label={`閱讀精選文章：${post.title}`}>
-                            <img src={cover} alt={`《${post.title}》封面圖`} className="h-44 w-full object-cover sm:h-full" loading="lazy" />
-                          </button>
-                        )}
-                        <div className="flex flex-1 flex-col justify-center p-5">
-                          <p className="text-xs" style={{ color: "var(--dim)" }}>✨ 精選文章 · 更新於 {post.updatedDate}</p>
-                          <button type="button" onClick={() => openPost(post.id)} className="font-display mt-1.5 text-left text-xl font-bold leading-snug hover:underline" aria-label={`閱讀精選文章：${post.title}`}>
-                            {post.title}
-                          </button>
-                          <p className="mt-1.5 line-clamp-2 text-sm leading-6" style={{ color: "var(--dim)" }}>{post.excerpt}</p>
-                          <div className="mt-3 flex items-center gap-2">
-                            {featured.map((f, i) => (
-                              <button
-                                key={f.id}
-                                type="button"
-                                onClick={() => setFeaturedIdx(i)}
-                                aria-label={`切換到精選文章 ${i + 1}：${f.title}`}
-                                aria-current={i === featuredIdx}
-                                className="h-2.5 rounded-full transition-all"
-                                style={{ width: i === featuredIdx ? "1.6rem" : "0.6rem", background: i === featuredIdx ? "var(--mint)" : "var(--border)", minHeight: "0.6rem" }}
-                              />
-                            ))}
-                          </div>
-                        </div>
-                      </div>
-                    );
-                  })()}
-                </Card>
-              )}
-
               {/* Category chips */}
               {!isFiltering && categories.length > 0 && (
                 <Card className="fx-rise p-4">
@@ -1315,16 +1257,6 @@ export function App() {
       <div className="fixed bottom-safe-offset-4 right-3 z-[70] flex flex-col gap-2 sm:right-4">
         <button
           type="button"
-          onClick={() => setChatOpen((v) => !v)}
-          aria-label={chatOpen ? "關閉留言聊天面板" : "開啟留言聊天面板"}
-          aria-expanded={chatOpen}
-          className="flex h-12 w-12 items-center justify-center rounded-full text-xl text-white shadow-xl transition hover:scale-105"
-          style={{ background: "linear-gradient(135deg, var(--accent), var(--mint))" }}
-        >
-          💬
-        </button>
-        <button
-          type="button"
           onClick={() => setSidebarHidden((v) => !v)}
           aria-label={sidebarHidden ? "顯示側邊欄" : "隱藏側邊欄"}
           aria-pressed={sidebarHidden}
@@ -1343,26 +1275,6 @@ export function App() {
           ↑
         </button>
       </div>
-
-      {/* Chat / guestbook panel */}
-      {chatOpen && (
-        <div className="fixed bottom-safe-offset-20 right-3 z-[72] max-h-[70vh] w-[21rem] max-w-[calc(100vw-1.5rem)] overflow-y-auto rounded-[var(--radius)] shadow-2xl sm:right-4" style={{ background: "var(--bg-soft)", border: "1px solid var(--border)" }} role="dialog" aria-label="留言聊天面板">
-          <div className="p-4">
-            <div className="flex items-center justify-between">
-              <h3 className="font-display text-base font-bold">💬 留言板</h3>
-              <button type="button" onClick={() => setChatOpen(false)} aria-label="關閉留言聊天面板" className="rounded-lg px-2" style={{ color: "var(--dim)", minHeight: "1.9rem" }}>✕</button>
-            </div>
-            {chatPost ? (
-              <>
-                <p className="mt-1 text-xs" style={{ color: "var(--dim)" }}>正在為最新文章《{chatPost.title}》留言，也可以點進文章看完整討論。</p>
-                <CommentsSection postId={chatPost.id} title={chatPost.title} />
-              </>
-            ) : (
-              <p className="mt-2 text-sm" style={{ color: "var(--dim)" }}>目前還沒有文章可以留言。</p>
-            )}
-          </div>
-        </div>
-      )}
 
       <MusicPlayer />
 

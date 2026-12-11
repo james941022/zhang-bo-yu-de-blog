@@ -13,7 +13,7 @@ import * as blog from "./blog";
 const db: Db = openDb();
 
 // On a fresh database (first boot, or after a Render free-tier restart wipes
-// the ephemeral filesystem) seed the owner's 6 starter posts so the blog is
+// the ephemeral filesystem) seed the owner's starter post so the blog is
 // never empty. seedBlog is a no-op when posts already exist.
 const seedResult = await blog.seedBlog(db).catch((err: unknown) => {
   console.error("seedBlog failed:", err instanceof Error ? err.message : err);

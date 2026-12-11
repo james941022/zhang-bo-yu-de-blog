@@ -240,10 +240,15 @@ export function ContextMenu(actions: ContextMenuActions) {
 
 // ---------- Music player (APlayer style) ----------
 
+// Single track: "Love Is Blind" — CODE KUNST feat. Jung Kook.
+// Source: Apple Music 30-second preview (audio/x-m4p), verified 200 OK
+// via curl on 2026-12-11. Limitation: this is the official 30-second
+// preview, not the full song — no freely licensed full-length direct
+// audio URL for this track was found. The player therefore plays the
+// 30s preview on repeat-free single play; replace `src` with a full
+// licensed audio file if one becomes available.
 const TRACKS = [
-  { title: "SoundHelix Song 1", artist: "T. Schürger", src: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" },
-  { title: "SoundHelix Song 2", artist: "T. Schürger", src: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3" },
-  { title: "SoundHelix Song 3", artist: "T. Schürger", src: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3" },
+  { title: "Love Is Blind", artist: "CODE KUNST & Jung Kook", src: "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/bf/20/34/bf203453-07b0-3599-c453-45800cc6b8db/mzaf_12826685518643516091.plus.aac.p.m4a" },
 ];
 
 function fmtTime(sec: number): string {
@@ -255,22 +260,12 @@ function fmtTime(sec: number): string {
 
 export function MusicPlayer() {
   const audioRef = useRef<HTMLAudioElement | null>(null);
-  const [trackIdx, setTrackIdx] = useState(0);
   const [playing, setPlaying] = useState(false);
   const [collapsed, setCollapsed] = useState(() => window.innerWidth < 640);
   const [progress, setProgress] = useState(0);
   const [duration, setDuration] = useState(0);
   const [error, setError] = useState("");
-  const track = TRACKS[trackIdx] ?? TRACKS[0]!;
-
-  const playTrack = (idx: number) => {
-    setTrackIdx(idx);
-    setError("");
-    setProgress(0);
-    window.setTimeout(() => {
-      audioRef.current?.play().then(() => setPlaying(true)).catch(() => setError("播放被瀏覽器阻擋，請再按一次播放"));
-    }, 60);
-  };
+  const track = TRACKS[0]!;
 
   const toggle = () => {
     const audio = audioRef.current;
@@ -295,7 +290,7 @@ export function MusicPlayer() {
         preload="metadata"
         onTimeUpdate={(e) => setProgress(e.currentTarget.currentTime)}
         onLoadedMetadata={(e) => setDuration(e.currentTarget.duration)}
-        onEnded={() => playTrack((trackIdx + 1) % TRACKS.length)}
+        onEnded={() => setPlaying(false)}
         onError={() => { setPlaying(false); setError("音樂載入失敗，請檢查網路後重試"); }}
       />
       {collapsed ? (
@@ -348,9 +343,6 @@ export function MusicPlayer() {
             <span>{fmtTime(duration)}</span>
           </div>
           <div className="mt-1.5 flex items-center justify-center gap-1.5">
-            <button type="button" aria-label="上一首" onClick={() => playTrack((trackIdx + TRACKS.length - 1) % TRACKS.length)} className="rounded-full px-3 py-1.5 text-sm hover:bg-[var(--surface-soft)]">
-              ⏮
-            </button>
             <button
               type="button"
               aria-label={playing ? "暫停音樂" : "播放音樂"}
@@ -360,29 +352,6 @@ export function MusicPlayer() {
             >
               {playing ? "⏸" : "▶"}
             </button>
-            <button type="button" aria-label="下一首" onClick={() => playTrack((trackIdx + 1) % TRACKS.length)} className="rounded-full px-3 py-1.5 text-sm hover:bg-[var(--surface-soft)]">
-              ⏭
-            </button>
-          </div>
-          <div className="mt-1 flex justify-center gap-1" role="list" aria-label="播放清單">
-            {TRACKS.map((t, i) => (
-              <button
-                key={t.src}
-                type="button"
-                role="listitem"
-                aria-label={`播放 ${t.title}`}
-                aria-current={i === trackIdx}
-                onClick={() => playTrack(i)}
-                className="rounded-full px-2 py-1 text-[11px]"
-                style={{
-                  minHeight: "1.5rem",
-                  background: i === trackIdx ? "var(--mint)" : "var(--surface-soft)",
-                  color: i === trackIdx ? "#fff" : "var(--dim)",
-                }}
-              >
-                {i + 1}
-              </button>
-            ))}
           </div>
           {error && <p role="status" className="mt-1.5 text-center text-[11px]" style={{ color: "var(--danger)" }}>{error}</p>}
         </div>
