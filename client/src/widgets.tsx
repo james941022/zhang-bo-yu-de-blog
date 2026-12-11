@@ -241,14 +241,12 @@ export function ContextMenu(actions: ContextMenuActions) {
 // ---------- Music player (APlayer style) ----------
 
 // Single track: "Love Is Blind" — CODE KUNST feat. Jung Kook.
-// Source: Apple Music 30-second preview (audio/x-m4p), verified 200 OK
-// via curl on 2026-12-11. Limitation: this is the official 30-second
-// preview, not the full song — no freely licensed full-length direct
-// audio URL for this track was found. The player therefore plays the
-// 30s preview on repeat-free single play; replace `src` with a full
-// licensed audio file if one becomes available.
+// Full song (3:18, MP3) uploaded by the user, bundled as a local asset
+// so the player streams the complete track, not the 30s preview.
+import loveIsBlindMp3 from "./assets/love-is-blind.mp3";
+
 const TRACKS = [
-  { title: "Love Is Blind", artist: "CODE KUNST & Jung Kook", src: "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/bf/20/34/bf203453-07b0-3599-c453-45800cc6b8db/mzaf_12826685518643516091.plus.aac.p.m4a" },
+  { title: "Love Is Blind", artist: "CODE KUNST & Jung Kook", src: loveIsBlindMp3 },
 ];
 
 function fmtTime(sec: number): string {
