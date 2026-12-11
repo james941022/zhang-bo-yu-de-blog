@@ -3,7 +3,7 @@
 > A personal software engineer blog, styled after Hexo's Butterfly theme (inspired by [Weilin's Blog](https://weilin1205.github.io/)).
 > 個人軟體工程師技術部落格，風格參考 Hexo Butterfly 主題（靈感來自 Weilin's Blog），內容全部是張博喻自己的文章。
 
-這是「張博喻的 Blog」可以獨立部署的版本：原本是 Muse 空間（Space）應用，這裡把 Muse 的後端層換成獨立的 Bun 伺服器，功能完整保留，可以部署到 Render 免費方案。
+這是「張博喻的 Blog」可以獨立部署的版本。
 
 This is the standalone version of 張博喻's Blog. The original was a Muse Space app; here the Muse backend layer is replaced with a standalone Bun server, keeping all functionality, so it can deploy on Render's free tier.
 
