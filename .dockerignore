@@ -1,0 +1,12 @@
+node_modules/
+dist/
+client/dist/
+server/dist/
+*.tsbuildinfo
+data/
+app.db
+app.db-shm
+app.db-wal
+.env
+.env.*
+.git/

@@ -1,0 +1,40 @@
+# Render Blueprint for 張博喻的 Blog.
+#
+# Deploy: push this repo to GitHub, then in the Render dashboard choose
+# "New + > Blueprint" and point it at the repo. Render reads this file and
+# creates the web service below. Or create a Web Service manually with the
+# same settings (Docker runtime, this Dockerfile).
+#
+# FREE TIER, READ THIS:
+# Render free web services CANNOT attach a persistent disk and their
+# filesystem is ephemeral: the SQLite file is wiped on every redeploy or
+# restart (free instances also spin down after ~15 min idle and take ~30-60 s
+# to wake). The server re-seeds the 6 starter posts on every fresh boot, so
+# the blog always works — but posts, comments and visit counts created after
+# a deploy are lost when the instance restarts.
+# To keep user-created content permanently, upgrade the service to the
+# Starter plan and uncomment the `disk:` block below (then the database
+# lives on the persistent disk at /data/app.db and survives restarts).
+
+services:
+  - type: web
+    name: zhang-bo-yu-de-blog
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    plan: free
+    region: singapore
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      # The database path. On the free tier /data is just a directory inside
+      # the container's ephemeral filesystem (resets on restart, see above).
+      # With the paid-plan disk below enabled, /data is the mounted
+      # persistent disk and the same path becomes durable.
+      - key: DATABASE_PATH
+        value: /data/app.db
+    # --- Paid plan only: persistent disk (Starter plan and up) ---
+    # disk:
+    #   name: blog-data
+    #   mountPath: /data
+    #   sizeGB: 1

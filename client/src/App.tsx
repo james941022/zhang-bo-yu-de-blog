@@ -1,8 +1,8 @@
 import { useEffect, useMemo, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { actionFields } from "@hatch/space-sdk/fields" with { type: "macro" };
-import type { Actions } from "../../server/src/actions";
-import { api, type ApiResponse } from "./api";
+
+
+import { api, type ApiResponse, type Post } from "./api";
 import { Markdown } from "./markdown";
 import { ContextMenu, FxLayer, MusicPlayer } from "./widgets";
 import heroImg from "./assets/hero-skyline.webp";
@@ -14,10 +14,22 @@ import coverPython from "./assets/cover-python.webp";
 import coverDocker from "./assets/cover-docker.webp";
 import coverDp from "./assets/cover-dp.webp";
 
-const FIELDS = actionFields<typeof Actions>();
+// Form field attributes (name / required / length limits), matching the
+// zod validation in server/src/blog.ts. The Space version generated these
+// from the action schemas with the space-sdk actionFields macro.
+const FIELDS = {
+  addComment: {
+    nickname: { name: "nickname", required: true, minLength: 1, maxLength: 40 },
+    content: { name: "content", required: true, minLength: 1, maxLength: 1000 },
+  },
+  createPost: {
+    title: { name: "title", required: true, minLength: 1, maxLength: 120 },
+    excerpt: { name: "excerpt", maxLength: 300 },
+    category: { name: "category", required: true, minLength: 1, maxLength: 40 },
+  },
+} as const;
 
-type BlogData = ApiResponse<typeof api, "listBlog">;
-type Post = BlogData["posts"][number];
+type BlogData = ApiResponse<"listBlog">;
 type View = { kind: "home" } | { kind: "article"; id: number } | { kind: "editor"; postId: number | null };
 
 const COVERS: Record<string, string> = {
