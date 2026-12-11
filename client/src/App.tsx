@@ -920,7 +920,7 @@ export function App() {
     setTag(null);
   };
 
-  const typedTitle = useTypewriter(["張博喻的 Blog", "開發專案 × 技術筆記"]);
+  const typedTitle = useTypewriter(["PoyuChang", "開發專案 × 技術筆記"]);
   const currentPost = view.kind === "article" ? data?.posts.find((p) => p.id === view.id) : undefined;
   const editingPost = view.kind === "editor" && view.postId ? data?.posts.find((p) => p.id === view.postId) ?? null : null;
 
@@ -947,8 +947,8 @@ export function App() {
       {/* Header */}
       <header className="sticky top-0 z-50 shadow-sm backdrop-blur-md" style={{ background: "color-mix(in srgb, var(--surface) 88%, transparent)" }}>
         <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-2 px-4 pb-2 pt-safe">
-          <button type="button" onClick={goHome} className="font-display mr-1 py-2 text-xl font-bold" style={{ color: "var(--accent-deep)" }} aria-label="張博喻的 Blog 首頁">
-            張博喻的 Blog
+          <button type="button" onClick={goHome} className="font-display mr-1 py-2 text-xl font-bold" style={{ color: "var(--accent-deep)" }} aria-label="PoyuChang 首頁">
+            PoyuChang
           </button>
           <nav className="flex items-center gap-1" aria-label="主導覽">
             <button type="button" onClick={goHome} className="rounded-full px-3 py-2 text-sm font-medium hover:bg-[var(--surface-soft)]" aria-label="回到首頁">
@@ -1061,7 +1061,7 @@ export function App() {
           <img src={heroImg} alt="" className="absolute inset-0 h-full w-full object-cover" />
           <div className="absolute inset-0" style={{ background: "linear-gradient(180deg, rgba(16,32,52,0.25) 0%, rgba(16,32,52,0.45) 78%, var(--bg) 100%)" }} />
           <div className="relative mx-auto max-w-6xl px-4 pb-20 pt-14 text-center text-white sm:pt-20">
-            <h1 className="font-display text-4xl font-bold drop-shadow-lg sm:text-5xl" aria-label="張博喻的 Blog">
+            <h1 className="font-display text-4xl font-bold drop-shadow-lg sm:text-5xl" aria-label="PoyuChang">
               <span aria-hidden="true">{typedTitle}</span>
               <span className="fx-caret ml-1 inline-block h-9 w-[3px] translate-y-1 bg-white/90 sm:h-11" aria-hidden="true" />
             </h1>
@@ -1239,9 +1239,9 @@ export function App() {
         {/* Footer */}
         {data && (
           <footer className="mt-12 border-t pt-6 text-center" style={{ borderColor: "var(--border)" }}>
-            <p className="font-display text-base font-bold" style={{ color: "var(--accent-deep)" }}>張博喻的 Blog</p>
+            <p className="font-display text-base font-bold" style={{ color: "var(--accent-deep)" }}>PoyuChang</p>
             <p className="mt-1 text-sm" style={{ color: "var(--dim)" }}>
-              © 2026 張博喻 · 技術與程式學習筆記 ·{" "}
+              © 2026 PoyuChang · 技術與程式學習筆記 ·{" "}
               <a href={GITHUB_URL} target="_blank" rel="noreferrer" className="underline underline-offset-2" style={{ color: "var(--accent-deep)" }}>
                 GitHub
               </a>
