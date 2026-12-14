@@ -1,4 +1,5 @@
-@import url('https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=Noto+Sans+TC:wght@400;500;700&display=swap');
+/* Hallmark · v2.0.0 · redesign: restyle · genre: editorial · theme: custom (warm paper, ink, translucent blue accent) · copy: verbatim · waiver: emoji in existing content kept per verbatim instruction; inline gradient styles in App.tsx untouched to preserve wiring */
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;700;900&family=Noto+Sans+TC:wght@400;500;700&display=swap');
 @import "tailwindcss";
 @import "tailwindcss-safe-area";
 
@@ -23,20 +24,24 @@
 
 :root {
   color-scheme: light;
-  --bg: #eaf6fd;
-  --bg-soft: #f7fbff;
-  --surface: #ffffff;
-  --surface-soft: #f2f9fe;
-  --text: #2b3a4a;
-  --dim: #7a8ea3;
-  --border: #dceef8;
-  --accent: #49b1f5;
-  --accent-deep: #3ba8c7;
-  --mint: #00c4b6;
-  --amber: #ffb84d;
-  --danger: #e2604d;
-  --code-bg: #1e2a38;
-  --radius: 18px;
+  --bg: #f4efe4;
+  --bg-soft: #ede5d3;
+  --surface: #fbf8f0;
+  --surface-soft: #efe8d8;
+  --text: #221e18;
+  --dim: #6f6455;
+  --border: #d8cbb2;
+  --accent: rgba(47, 102, 178, 0.78);
+  --accent-deep: rgba(31, 74, 138, 0.95);
+  --mint: rgba(91, 127, 166, 0.85);
+  --amber: #b97a1e;
+  --danger: #7a4a12;
+  --code-bg: #26221c;
+  --radius: 4px;
+  --shadow-hard: 4px 4px 0 var(--border);
+  --font-body: "Noto Sans TC", system-ui, sans-serif;
+  --font-display: "Noto Serif TC", "Noto Sans TC", serif;
+  --font-code: ui-monospace, "JetBrains Mono", "SF Mono", Menlo, Consolas, monospace;
   --space-surface: var(--surface);
   --space-surface-alt: var(--surface-soft);
   --space-muted: var(--dim);
@@ -47,30 +52,58 @@
 
 html[data-theme="dark"] {
   color-scheme: dark;
-  --bg: #101c28;
-  --bg-soft: #16222e;
-  --surface: #1b2a3a;
-  --surface-soft: #22344a;
-  --text: #e8f2fa;
-  --dim: #93a9bd;
-  --border: #2c4258;
-  --code-bg: #0d1620;
+  --bg: #1c1915;
+  --bg-soft: #242019;
+  --surface: #29241d;
+  --surface-soft: #332c22;
+  --text: #efe7d6;
+  --dim: #b3a58d;
+  --border: #4a4032;
+  --accent: rgba(125, 175, 235, 0.82);
+  --accent-deep: rgba(168, 205, 245, 0.96);
+  --mint: rgba(143, 180, 217, 0.88);
+  --amber: #d9a24a;
+  --danger: #d9a24a;
+  --code-bg: #14110e;
 }
 
+html, body { overflow-x: clip; }
+
 body {
-  font-family: "Noto Sans TC", system-ui, sans-serif;
+  font-family: var(--font-body);
   font-size: calc(16px * var(--blog-font-scale));
+  background: var(--bg);
+  color: var(--text);
 }
 
 .font-display {
-  font-family: "M PLUS Rounded 1c", "Noto Sans TC", system-ui, sans-serif;
+  font-family: var(--font-display);
+  letter-spacing: 0.01em;
 }
 
-code, pre, .font-code {
-  font-family: ui-monospace, "JetBrains Mono", "SF Mono", Menlo, Consolas, monospace;
+code, pre, .font-code { font-family: var(--font-code); }
+
+::selection { background: var(--accent); color: var(--surface); }
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }
 
-/* Custom cursor: a small teal ring that follows the pointer (fine pointers only). */
+/* Flat paper cards: hard offset shadow, ink border, no glass, no gradient wash. */
+section {
+  box-shadow: var(--shadow-hard) !important;
+}
+header {
+  border-bottom: 2px solid var(--text);
+  box-shadow: none !important;
+}
+footer { border-top: 2px solid var(--text) !important; }
+
+/* Neutralise inline gradient washes from the old Butterfly skin (style only). */
+[style*="linear-gradient"] { background-image: none !important; }
+
+/* Custom cursor: a small ink ring that follows the pointer (fine pointers only). */
 @media (pointer: fine) {
   .fx-cursor-on, .fx-cursor-on a, .fx-cursor-on button, .fx-cursor-on input,
   .fx-cursor-on textarea, .fx-cursor-on select, .fx-cursor-on label {
@@ -84,7 +117,7 @@ code, pre, .font-code {
   width: 22px;
   height: 22px;
   margin: -11px 0 0 -11px;
-  border: 2px solid var(--mint);
+  border: 2px solid var(--accent);
   border-radius: 9999px;
   pointer-events: none;
   z-index: 90;
@@ -102,7 +135,7 @@ code, pre, .font-code {
   border-radius: 9999px;
   background: var(--accent);
 }
-#fx-cursor.fx-down { transform: scale(0.72); background: rgba(0, 196, 182, 0.18); }
+#fx-cursor.fx-down { transform: scale(0.72); background: color-mix(in srgb, var(--accent) 18%, transparent); }
 #fx-cursor.fx-hover { transform: scale(1.45); }
 
 @keyframes fx-progress {
@@ -112,6 +145,7 @@ code, pre, .font-code {
 }
 .fx-progress-bar {
   animation: fx-progress 0.85s ease forwards;
+  background: var(--accent) !important;
 }
 
 @keyframes fx-blink {
@@ -130,31 +164,44 @@ code, pre, .font-code {
   .fx-caret { animation: none; }
 }
 
-.markdown-body { line-height: 1.85; overflow-wrap: anywhere; }
+.markdown-body { line-height: 1.9; overflow-wrap: anywhere; }
+.markdown-body h1, .markdown-body h2, .markdown-body h3, .markdown-body h4 {
+  font-family: var(--font-display);
+  line-height: 1.35;
+  margin: 1.4em 0 0.6em;
+}
+.markdown-body h2 { border-bottom: 2px solid var(--text); padding-bottom: 0.25em; }
 .markdown-body p { margin: 0.65em 0; }
 .markdown-body ul { list-style: disc; padding-left: 1.4em; margin: 0.65em 0; }
 .markdown-body ol { list-style: decimal; padding-left: 1.4em; margin: 0.65em 0; }
 .markdown-body li { margin: 0.3em 0; }
 .markdown-body a { color: var(--accent-deep); text-decoration: underline; text-underline-offset: 3px; }
 .markdown-body blockquote {
-  border-left: 4px solid var(--mint);
+  border-left: 4px solid var(--accent);
   background: var(--surface-soft);
-  border-radius: 0 12px 12px 0;
+  border-radius: 0;
   padding: 0.6em 1em;
   margin: 1em 0;
   color: var(--dim);
 }
 .markdown-body table { border-collapse: collapse; width: 100%; margin: 1em 0; font-size: 0.92em; display: block; overflow-x: auto; }
 .markdown-body th, .markdown-body td { border: 1px solid var(--border); padding: 6px 10px; text-align: left; white-space: nowrap; }
-.markdown-body th { background: var(--surface-soft); }
-.markdown-body img { border-radius: 14px; max-width: 100%; }
+.markdown-body th { background: var(--surface-soft); font-family: var(--font-display); }
+.markdown-body img { border-radius: 2px; max-width: 100%; border: 1px solid var(--border); }
+.markdown-body hr { border: none; border-top: 2px solid var(--border); margin: 2em 0; }
 .markdown-body :not(pre) > code {
   background: var(--surface-soft);
   border: 1px solid var(--border);
-  border-radius: 6px;
+  border-radius: 2px;
   padding: 0.1em 0.4em;
   font-size: 0.88em;
   color: var(--accent-deep);
+}
+.markdown-body pre {
+  background: var(--code-bg);
+  border-radius: 2px;
+  padding: 1em;
+  overflow-x: auto;
 }
 
 /* Phone tap targets: at least 32px tall. */
